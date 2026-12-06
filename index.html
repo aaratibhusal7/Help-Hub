@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HelpHub | Community Support</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">H</span><span>Help<span class="brand-accent">Hub</span></span></a>
+    <nav>
+      <a href="index.html">Dashboard</a>
+      <a href="requests.html">Requests</a>
+      <a href="about.html">About</a>
+    </nav>
+    <div class="account-nav"><a class="login-link" id="loginNav" href="login.html">Login</a><a class="register-link" id="registerNav" href="register.html">Register</a><span class="welcome-user" id="welcomeUser" hidden></span><button class="logout-btn" id="logoutButton" hidden>Logout</button><button class="nav-cta" id="newRequestTop">+ New Request</button></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">COMMUNITY SUPPORT, MADE SIMPLE</p>
+        <h1>A little help can make<br><span>a big difference.</span></h1>
+        <p class="hero-copy">Share what you need, discover requests from others, and help make your community stronger.</p>
+        <button class="primary-btn" id="heroNewRequest">Create a request <span>→</span></button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="art-circle circle-one"></div><div class="art-circle circle-two"></div>
+        <div class="art-card"><span class="art-icon">♡</span><strong>People helping<br>people.</strong><small>Stronger together</small></div>
+        <div class="floating-bubble bubble-one">✓</div><div class="floating-bubble bubble-two">✦</div>
+      </div>
+    </section>
+
+    <section class="stats" id="dashboard">
+      <article class="stat-card"><span class="stat-icon purple">▤</span><div><p>Total requests</p><strong id="totalCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon orange">◷</span><div><p>Open requests</p><strong id="openCount">0</strong></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><p>Resolved</p><strong id="resolvedCount">0</strong></div></article>
+    </section>
+
+    <section class="requests-section" id="requests">
+      <div class="section-heading">
+        <div><p class="eyebrow">MAKE A DIFFERENCE</p><h2>Community requests</h2><p class="muted">Browse requests or add one of your own.</p></div>
+        <button class="primary-btn" id="newRequestButton">+ Add request</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search requests..."></label>
+        <select id="categoryFilter" aria-label="Filter by category">
+          <option value="all">All categories</option>
+          <option>Education</option><option>Technology</option><option>Community</option><option>Household</option><option>Other</option>
+        </select>
+        <select id="statusFilter" aria-label="Filter by status">
+          <option value="all">All statuses</option><option>Open</option><option>In progress</option><option>Resolved</option>
+        </select>
+      </div>
+      <div class="request-grid" id="requestList"></div>
+      <div class="empty-state" id="emptyState" hidden><div>☀</div><h3>No requests found</h3><p>Try another search or create a new request.</p></div>
+    </section>
+
+    <footer><a class="brand" href="#"><span class="brand-mark">H</span><span>Help<span class="brand-accent">Hub</span></span></a><span>Helping each other, one request at a time.</span><span>© 2026 HelpHub</span></footer>
+  </main>
+
+  <dialog id="requestDialog">
+    <form id="requestForm" method="dialog">
+      <div class="dialog-heading"><div><p class="eyebrow">ASK THE COMMUNITY</p><h2>Create a request</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Close">×</button></div>
+      <label>Your name<input id="requesterName" type="text" maxlength="45" placeholder="e.g. Alex" required></label>
+      <label>Request title<input id="requestTitle" type="text" maxlength="70" placeholder="What do you need help with?" required></label>
+      <label>Category<select id="requestCategory" required><option value="">Choose a category</option><option>Education</option><option>Technology</option><option>Community</option><option>Household</option><option>Other</option></select></label>
+      <label>Description<textarea id="requestDescription" rows="4" maxlength="400" placeholder="Add a few details about the help you need..." required></textarea></label>
+      <p class="form-error" id="formError" role="alert"></p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Cancel</button><button type="submit" class="primary-btn">Publish request</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="auth-nav.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

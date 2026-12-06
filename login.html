@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | HelpHub</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="auth-page">
+  <header class="topbar">
+    <a class="brand" href="index.html"><span class="brand-mark">H</span><span>Help<span class="brand-accent">Hub</span></span></a>
+    <a class="auth-switch-link" href="register.html">Don't have an account? <strong>Register</strong></a>
+  </header>
+  <main class="auth-layout">
+    <section class="auth-intro">
+      <p class="eyebrow">WELCOME BACK</p>
+      <h1>Good to see<br><span>you again.</span></h1>
+      <p>Sign in to continue connecting with your community and keeping track of requests.</p><div class="auth-benefits"><span>✓ Browse community requests</span><span>✓ Keep track of your posts</span><span>✓ Be part of positive change</span></div>
+      <div class="auth-note"><span>♡</span><div><strong>Small acts. Big impact.</strong><small>Be part of a community that helps.</small></div></div>
+    </section>
+    <section class="auth-card">
+      <p class="eyebrow">YOUR HELPHUB ACCOUNT</p>
+      <h2>Login to your account</h2>
+      <p class="auth-subtitle">Enter your details below to continue.</p>
+      <form id="loginForm">
+        <label for="email">Email address</label>
+        <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required>
+        <label for="password">Password</label>
+        <div class="password-wrap"><input id="password" type="password" placeholder="Enter your password" autocomplete="current-password" required><button type="button" class="toggle-password" data-target="password">Show</button></div>
+        <p class="auth-error" id="authError" role="alert"></p>
+        <button class="primary-btn auth-submit" type="submit">Login <span>→</span></button>
+      </form>
+      <p class="auth-bottom">New to HelpHub? <a href="register.html">Create an account</a></p>
+      <p class="auth-back"><a href="index.html"></a></p>
+    </section>
+  </main>
+  <script src="auth.js"></script><script src="auth-ui.js"></script>
+</body>
+</html>
